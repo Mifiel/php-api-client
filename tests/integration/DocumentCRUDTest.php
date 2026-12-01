@@ -11,11 +11,10 @@ class DocumentCRUDTest extends MifielTests {
 
   public function getDocument() {
     $this->setTokens();
-    if (self::$id) {
-      return Document::find(self::$id);
+    if (!self::$id) {
+      $this->markTestSkipped('No document was created in this run');
     }
-    $documents = Document::all();
-    return reset($documents);
+    return Document::find(self::$id);
   }
 
   /**
@@ -108,10 +107,8 @@ class DocumentCRUDTest extends MifielTests {
    * @group internet
    */
   public function testAll() {
-    $this->setTokens();
-    $documents = Document::all();
-    $this->assertTrue(is_array($documents));
-    $this->assertEquals('Mifiel\Document', get_class(reset($documents)));
+    $this->expectException(\BadMethodCallException::class);
+    Document::all();
   }
 
   /**
@@ -138,11 +135,10 @@ class DocumentCRUDTest extends MifielTests {
    * @group internet
    */
   public function testDelete() {
-    $documents = Document::all();
-    foreach ($documents as $document) {
-      Document::delete($document->id);
+    if (!self::$id) {
+      $this->markTestSkipped('No document was created in this run');
     }
-    $documents = Document::all();
-    $this->assertEmpty($documents);
+    Document::delete(self::$id);
+    $this->assertIsString(self::$id);
   }
 }

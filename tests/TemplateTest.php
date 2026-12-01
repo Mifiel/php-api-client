@@ -44,7 +44,7 @@ class TemplateTest extends TestCase
     $template->id = 'some-id';
 
     m::mock('alias:Mifiel\ApiClient')
-      ->shouldReceive('put')
+      ->shouldReceive('patch')
       ->with('templates/some-id', array('id' => 'some-id'), false)
       ->andReturn(new \GuzzleHttp\Psr7\Response())
       ->once();

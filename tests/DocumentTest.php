@@ -143,7 +143,7 @@ class DocumentTest extends TestCase
     $document->id = 'some-id';
 
     m::mock('alias:Mifiel\ApiClient')
-      ->shouldReceive('put')
+      ->shouldReceive('patch')
       ->with('documents/some-id', array('id' => 'some-id'), true)
       ->andReturn(new \GuzzleHttp\Psr7\Response())
       ->once();
@@ -153,17 +153,8 @@ class DocumentTest extends TestCase
 
   public function testAll(): void
   {
-    $mockResponse = m::mock(\GuzzleHttp\Psr7\Response::class);
-    $mockResponse->shouldReceive('getBody')
-                 ->once()
-                 ->andReturn(\GuzzleHttp\Psr7\Utils::streamFor('[{"id": "some-id"}]'));
-    m::mock('alias:Mifiel\ApiClient')
-      ->shouldReceive('get')
-      ->with('documents')
-      ->andReturn($mockResponse)
-      ->once();
-
-    $documents = Document::all();
+    $this->expectException(\BadMethodCallException::class);
+    Document::all();
   }
 
   public function testFind(): void

@@ -5,6 +5,10 @@ class Document extends BaseObject {
   protected static $resourceName = 'documents';
   protected $multipart = true;
 
+  public static function all() {
+    throw new \BadMethodCallException('Listing documents is not supported');
+  }
+
   public function save() {
     unset($this->values->file);
     if (isset($this->values->file_path)) {
@@ -42,9 +46,7 @@ class Document extends BaseObject {
     $requiredKeys = [
       'template_id' => 'string',
       'name' => 'string',
-      'fields' => 'array',
-      'signatories' => 'array',
-      'external_id' => 'string'
+      'signatories' => 'array'
     ];
     self::checkRequiredArgs($requiredKeys, $args);
     ApiClient::post(
@@ -57,7 +59,6 @@ class Document extends BaseObject {
   public static function createManyFromTemplate($args) {
     $requiredKeys = [
       'template_id' => 'string',
-      'identifier' => 'string',
       'callback_url' => 'string',
       'documents' => 'array'
     ];
