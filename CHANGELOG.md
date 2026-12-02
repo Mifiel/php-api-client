@@ -1,5 +1,11 @@
 # Changelog
 
+## v4.1.1 - 2026-12-02
+
+- Fix the User-Agent version: 4.1.0 sent 4.0.0.
+- Remove the `version` field from composer.json; versions now come from git tags.
+- Add RELEASING.md documenting the release process.
+
 ## v4.1.0 - 2026-10-11
 
 - Add account-level webhook subscriptions and queued/instant triggering.
