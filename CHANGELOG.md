@@ -1,5 +1,10 @@
 # Changelog
 
+## v4.1.0 - 2026-10-11
+
+- Add account-level webhook subscriptions and queued/instant triggering.
+- Allow Guzzle 8 alongside Guzzle 7.
+
 ## v4.0.0 - 2026-08-25
 
 ### Breaking changes
