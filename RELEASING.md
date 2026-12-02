@@ -31,7 +31,7 @@ release_tool:
 publish:
   mode: tag-push
   trigger: tag
-  environment: release
+  environment: null
 secrets: []
 bot:
   registry_credentials: none
@@ -39,7 +39,7 @@ bot:
 
 # Releasing mifiel/api-client
 
-Packagist pulls the tag. There is no publish workflow. The `release` environment does not exist yet and does not gate Packagist.
+Packagist pulls the tag. There is no publish workflow. No GitHub environment gates Packagist (`publish.environment` is null).
 
 ## Steps
 
@@ -55,3 +55,9 @@ git tag -s vX.Y.Z -m "mifiel/api-client X.Y.Z" && git push origin vX.Y.Z
 5. Create an immutable GitHub Release.
 
 Never delete or move a pushed tag.
+
+## Secrets and 2FA
+
+- No `PACKAGIST_TOKEN` anywhere: not in repository, organization, or environment secrets.
+- Packagist 2FA is required for every maintainer.
+- Packagist updates only through the official Packagist GitHub hook/integration, never a webhook that uses a user API token.
