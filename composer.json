@@ -1,7 +1,6 @@
 {
   "name": "mifiel/api-client",
   "description": "Mifiel API Client for PHP",
-  "version": "4.1.0",
   "keywords": [
     "Firma electrónica",
     "Firma electrónica Avanzada",
