@@ -68,7 +68,10 @@ abstract class BaseObject {
   public function save(){
     self::validateResuorceName();
     if ($this->id) {
-      $response = ApiClient::put(
+      $update = in_array(static::$resourceName, ['documents', 'templates'], true)
+        ? 'patch'
+        : 'put';
+      $response = ApiClient::$update(
         static::$resourceName . '/' . $this->id,
         (array) $this->values,
         $this->multipart

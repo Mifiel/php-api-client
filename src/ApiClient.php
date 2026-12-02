@@ -37,6 +37,10 @@ class ApiClient {
     return self::request('PUT', $path, $params, $multipart);
   }
 
+  public static function patch($path, $params=array(), $multipart=false) {
+    return self::request('PATCH', $path, $params, $multipart);
+  }
+
   private static function request($type, $path, $params=array(), $multipart=false) {
     $options = [];
     if ($multipart) {
