@@ -18,7 +18,9 @@
     "mockery/mockery": "^1.6"
   },
   "autoload": {
-    "psr-4": {"Mifiel\\": "src/"}
+    "psr-4": {
+      "Mifiel\\": "src/"
+    }
   },
   "autoload-dev": {
     "psr-4": {
