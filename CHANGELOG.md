@@ -5,7 +5,6 @@
 
 ### Bug Fixes
 
-* update documents and templates with PATCH ([7d68aff](https://github.com/Mifiel/php-api-client/commit/7d68aff77fddc4462dbee05d190521ae13db63d4))
 * use PATCH in document and template updates  ([#21](https://github.com/Mifiel/php-api-client/issues/21)) ([7d68aff](https://github.com/Mifiel/php-api-client/commit/7d68aff77fddc4462dbee05d190521ae13db63d4))
 
 
