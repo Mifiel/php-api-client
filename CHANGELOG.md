@@ -1,5 +1,17 @@
 # Changelog
 
+## [4.1.2](https://github.com/Mifiel/php-api-client/compare/v4.1.1...v4.1.2) (2026-12-03)
+
+
+### Bug Fixes
+
+* use PATCH in document and template updates  ([#21](https://github.com/Mifiel/php-api-client/issues/21)) ([7d68aff](https://github.com/Mifiel/php-api-client/commit/7d68aff77fddc4462dbee05d190521ae13db63d4))
+
+
+### Miscellaneous Chores
+
+* bootstrap releases for path: . ([#24](https://github.com/Mifiel/php-api-client/issues/24)) ([18fd502](https://github.com/Mifiel/php-api-client/commit/18fd50296fce064201e6cf1fcbee860b869834ae))
+
 ## v4.1.1 - 2026-12-02
 
 - Fix the User-Agent version: 4.1.0 sent 4.0.0.

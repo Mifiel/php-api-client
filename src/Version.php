@@ -3,5 +3,5 @@ namespace Mifiel;
 
 final class Version
 {
-  public const STRING = '4.1.1'; // x-release-please-version
+  public const STRING = '4.1.2'; // x-release-please-version
 }
